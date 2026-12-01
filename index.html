@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mistral Credits Dashboard</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Mistral Credits Dashboard</h1>
+    <p class="subtitle" id="org-line">Caricamento dati&hellip;</p>
+  </div>
+  <div class="topbar-right">
+    <span id="source-badge" class="badge">-</span>
+    <span id="generated-at" class="muted"></span>
+  </div>
+</header>
+
+<div id="notice" class="notice hidden"></div>
+
+<main>
+  <section class="kpi-grid" id="kpi-grid"></section>
+
+  <section class="panel">
+    <h2>Quote e crediti</h2>
+    <div class="quota-grid">
+      <div class="quota-card">
+        <h3>Quota Vibe &amp; Studio</h3>
+        <div class="progress"><div id="bar-vibe" class="progress-fill vibe"></div></div>
+        <p id="text-vibe" class="muted">-</p>
+      </div>
+      <div class="quota-card">
+        <h3>Quota API</h3>
+        <div class="progress"><div id="bar-api" class="progress-fill api"></div></div>
+        <p id="text-api" class="muted">-</p>
+      </div>
+      <div class="quota-card">
+        <h3>Crediti prepagati</h3>
+        <p class="big-number" id="credits-balance">-</p>
+        <p class="muted" id="credits-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Spesa nel periodo di fatturazione</h2>
+    <p class="muted" id="period-line"></p>
+    <div class="chart-box tall"><canvas id="chart-daily"></canvas></div>
+  </section>
+
+  <section class="chart-row">
+    <div class="panel">
+      <h2>Spesa per categoria</h2>
+      <div class="chart-box"><canvas id="chart-categories"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>Spesa per modello (top 10)</h2>
+      <div class="chart-box"><canvas id="chart-models"></canvas></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Utilizzo Vibe Code</h2>
+    <div class="kpi-grid" id="vibe-grid"></div>
+    <div class="chart-box tall"><canvas id="chart-vibe-daily"></canvas></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>
+    Dati da <a href="https://admin.mistral.ai/organization/usage">Admin Panel &rsaquo; API &rsaquo; Usage</a>,
+    <a href="https://admin.mistral.ai/subscription">Subscription</a> e
+    <a href="https://admin.mistral.ai/organization/billing">Billing</a>.
+    Vedi <code>README.md</code> per aggiornare i dati con <code>fetch_usage.py</code>.
+  </p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
